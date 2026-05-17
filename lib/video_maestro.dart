@@ -13,6 +13,7 @@ import 'package:rxdart/rxdart.dart';
 import 'package:video_maestro/src/widgets/bottom_sheets/maestro_bottom_sheets.dart';
 import 'package:video_maestro/video_maestro.dart';
 import 'package:video_player/video_player.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 export 'src/config/theme/video_maestro_theme.dart';
 export 'src/config/theme/video_maestro_theme_overrider.dart';

@@ -12,6 +12,8 @@ class VideoMaestroFullScreen extends StatefulWidget {
 }
 
 class _VideoMaestroFullScreenState extends State<VideoMaestroFullScreen> {
+  bool _isScreenWakeWasEnabled = true;
+
   @override
   initState() {
     super.initState();
@@ -19,6 +21,30 @@ class _VideoMaestroFullScreenState extends State<VideoMaestroFullScreen> {
 
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     SystemChrome.setPreferredOrientations(DeviceOrientation.values);
+
+    enableScreenWake();
+  }
+
+  @override
+  void dispose() {
+    disableScreenWake();
+    super.dispose();
+  }
+
+  void enableScreenWake() async {
+    try{
+      _isScreenWakeWasEnabled = await WakelockPlus.enabled;
+
+      if(!_isScreenWakeWasEnabled){
+        WakelockPlus.enable();
+      }
+    } catch(e){}
+  }
+
+  void disableScreenWake(){
+    if(!_isScreenWakeWasEnabled){
+      WakelockPlus.disable();
+    }
   }
 
   @override
