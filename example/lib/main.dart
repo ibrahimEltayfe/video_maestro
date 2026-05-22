@@ -130,22 +130,23 @@ class _MaestroExampleScreenState extends State<MaestroExampleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Video Maestro Demo'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        backgroundColor: theme.colorScheme.inversePrimary,
         actions: [
           IconButton(
             icon: Icon(
-              Theme.of(context).brightness == Brightness.light
+              theme.brightness == Brightness.light
                   ? Icons.dark_mode
                   : Icons.light_mode,
             ),
             onPressed: () {
-              themeModeNotifier.value =
-                  Theme.of(context).brightness == Brightness.light
-                      ? ThemeMode.dark
-                      : ThemeMode.light;
+              themeModeNotifier.value = theme.brightness == Brightness.light
+                  ? ThemeMode.dark
+                  : ThemeMode.light;
             },
           ),
         ],
@@ -192,6 +193,7 @@ class _MaestroExampleScreenState extends State<MaestroExampleScreen> {
                 SizedBox(
                   height: 208,
                   child: VideoMaestro(
+                    key: ObjectKey(_maestroController!),
                     controller: _maestroController!,
                     config: VideoMaestroConfig(
                         captions: [

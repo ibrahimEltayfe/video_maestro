@@ -98,7 +98,7 @@ class _VideoMaestroState extends State<VideoMaestro> {
       }
 
       if(!isPlaying){
-        setState(() => isPlaying = !isPlaying);
+        setState(() => isPlaying = true);
       }
     }else{
       if(isPlaying){
