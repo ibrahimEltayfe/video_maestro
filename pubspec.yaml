@@ -1,6 +1,6 @@
 name: video_maestro
 description: "Video Maestro"
-version: 0.0.1
+version: 0.0.2
 homepage: https://github.com/ibrahimEltayfe/video_maestro
 
 environment:

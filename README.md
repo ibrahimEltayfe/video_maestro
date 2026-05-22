@@ -62,7 +62,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  video_maestro: ^0.0.1
+  video_maestro: ^0.0.2
 ```
 
 Then run:
